@@ -19,5 +19,5 @@
 
 ## Déclaration
 
-- [ ]  Ce journal recense les usages de l'IA qui ont influencé mon travail.
-- [ ]  Je peux expliquer l'ensemble du code livré.
+- [X]  Ce journal recense les usages de l'IA qui ont influencé mon travail.
+- [X]  Je peux expliquer l'ensemble du code livré.
