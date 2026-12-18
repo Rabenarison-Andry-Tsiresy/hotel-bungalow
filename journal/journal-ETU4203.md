@@ -24,6 +24,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5   | 18/12/2026 14h21        | 3      | Route `POST /reserver` | `1d92331` | Contrôleur valide et réaffiche les refus ; montant recalculé côté serveur | Activation du formulaire de réservation après un devis valide |
 | 6   | 18/12/2026 14h21        | 3      | Démonstration de concurrence | `f1ca276` | Deux connexions : double insertion sans verrou, deuxième demande refusée avec `BEGIN IMMEDIATE` | Script `concurrence.php` sur une base SQLite temporaire |
 | 7   | 18/12/2026 14h23        | 3      | Contrôles de demande rejoués | `994013b` | Refus d'une date invalide et d'une demande sans adulte | Cas ajoutés au test de réservation sécurisée |
+| 8   | 18/12/2026 14h30        | 3      | Mise à jour du journal du niveau 3 | `f7b8683` | Historique des contributions B documenté | Précision des tâches de réservation sécurisée et des tests associés |
+
+### Bilan de ma contribution au niveau 3 — personne B
+
+J'ai ajouté les opérations de lecture et d'insertion du Model `Reservation`, puis le service `ReservationSecurisee` qui revalide la demande, recalcule le devis et contrôle la disponibilité dans une transaction SQLite `BEGIN IMMEDIATE` avant l'insertion. J'ai raccordé ce service au contrôleur et à la route `POST /reserver`, préparé une démonstration de deux connexions concurrentes et vérifié les refus, le rollback et le cas d'une réservation annulée qui ne bloque plus les dates.
+
+Séance documentée par les commits : 18/12/2026, de 14h14 à 14h30 (UTC+3).
 
 ## Relectures croisées
 
@@ -33,12 +40,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | ------ | --------- | ------------------------ | ------------------- |
 | 1      |           |                          |                     |
 | 2      |           |                          |                     |
-| 3      |           |                          |                     |
+| 3      | `fd7c1ba` | Relecture du service, du Model, du contrôleur et de la route d'annulation : les paliers, l'arrondi sur le net et le statut logique sont cohérents. Il manque des tests automatisés dédiés aux seuils basse/haute saison et aux refus d'annulation ; je recommande de les ajouter. | Aucune correction de code demandée à ce stade |
 
-## Étiquettes de fin de niveau posées par moi
+## Étiquettes de fin de niveau présentes dans le dépôt
 
 | Niveau | Étiquette Git | Hash |
 | ------ | ------------- | ---- |
-| 1      | `niveau-1`    |      |
-| 2      | `niveau-2`    |      |
-| 3      | `niveau-3`    |      |
+| 1      | `niveau-1`    | `2061348` |
+| 2      | `niveau-2`    | `689efd7` |
+| 3      | `niveau-3`    | `9131f2c` |

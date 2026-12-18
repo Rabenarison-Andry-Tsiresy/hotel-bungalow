@@ -38,7 +38,7 @@ Séance du niveau 1 : le travail a commencé vers 10h45 et les commits de valida
 | ------ | -------------- | ---- |
 | 1      | `niveau-1`     | `2061348` |
 | 2      | `niveau-2`     | `689efd7` |
-| 3      | Pas encore posée | — |
+| 3      | `niveau-3`     | `9131f2c` |
 
 ## Niveau 2 — Tarification (R5, R6, R7)
 
