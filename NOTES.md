@@ -34,7 +34,10 @@ Tests de la personne A : `php tests/validation-demande.php` en mémoire ou `php 
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 | --------------------- | ----------------- | ------------ |
-|                       |                   |              |
+| 14 jours ou plus (28 en haute saison) | 0 % | 0 % |
+| 7 à 13 jours (14 à 27 en haute saison) | 30 % | 30 % |
+| 2 à 6 jours (4 à 13 en haute saison) | 70 % | 70 % |
+| 0 à 1 jour (0 à 3 en haute saison) | 100 % | 100 % |
 
 ## Réponses aux questions
 
