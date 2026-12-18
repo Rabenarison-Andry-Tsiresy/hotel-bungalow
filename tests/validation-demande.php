@@ -6,6 +6,7 @@ use app\models\Fermeture;
 use app\models\ReservationDisponibilite;
 use app\services\Demande;
 use app\services\Disponibilite;
+use app\services\Tarification;
 use Bungalows\Base;
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -16,10 +17,12 @@ if (!$surDisque) {
     $db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
 }
 $demande = new Demande(new Bungalow($db));
+$prixBaobab = (int) (new Bungalow($db))->trouverParId(3)['prix_base'];
 $disponibilite = new Disponibilite(
     new ReservationDisponibilite($db),
     new Fermeture($db)
 );
+$tarification = Tarification::class;
 $ylang = 1;
 $vanille = 2;
 
