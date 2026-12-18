@@ -23,9 +23,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Une première version utilisait la promotion de propriétés, indisponible en PHP 7.4 ; le projet annonce PHP 7.4 comme version minimale. Elle a été remplacée par des propriétés et constructeurs explicites avant le commit.
-2. Composer n'était pas disponible dans l'environnement : l'autoload n'a pas pu être régénéré, alors les essais ont chargé directement les classes et utilisé SQLite en mémoire.
-3. Pour R8 à R12, la fidélité compte les séjours confirmés terminés à la date simulée ; une seule remise s'applique. La taxe concerne les adultes et au plus sept nuits, et l'acompte est arrondi au millier supérieur sauf arrivée à moins de sept jours.
+1. Un cas où l'IA s'est trompée et comment cela a été repéré : une première proposition utilisait la promotion de propriétés, incompatible avec PHP 7.4. Le contrôle de la version minimale déclarée dans `composer.json` a permis de repérer le problème avant le commit ; le code a été adapté avec des propriétés et un constructeur explicites.
+2. Une chose comprise grâce à elle : pour compter les séjours terminés, il faut normaliser le courriel et ne retenir que les réservations `CONFIRMEE` dont le départ est antérieur ou égal à la date simulée. Les réservations annulées et celles dont le départ est futur sont exclues.
+3. Une règle que je sais expliquer sans elle — R12 : l'acompte est 30 % du net, arrondi au millier d'ariary supérieur et plafonné au net. Si l'arrivée est dans moins de sept jours, le montant demandé est le net entier.
 
 ## Déclaration
 
