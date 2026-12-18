@@ -8,8 +8,11 @@ require_once __DIR__ . '/../src/Base.php';
 require_once __DIR__ . '/../src/Dates.php';
 require_once __DIR__ . '/../src/ValidationDemande.php';
 
-$db = Base::enMemoire();
-$db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
+$surDisque = ($argv[1] ?? null) === '--sqlite';
+$db = $surDisque ? Base::ouvrir() : Base::enMemoire();
+if (!$surDisque) {
+    $db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
+}
 $capacites = $db->query('SELECT nom, capacite FROM bungalow')->fetchAll(PDO::FETCH_KEY_PAIR);
 $ylang = (int) $capacites['Ylang'];
 $vanille = (int) $capacites['Vanille'];
