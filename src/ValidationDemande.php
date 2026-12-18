@@ -5,8 +5,47 @@ namespace Bungalows;
 
 final class ValidationDemande
 {
+    /**
+     * Valide un séjour pour la capacité du bungalow sélectionné et une date du jour fournie.
+     *
+     * @return list<string> Les refus, ou une liste vide si la demande est valide.
+     */
+    public static function verifier(
+        string $arrivee,
+        string $depart,
+        string $jour,
+        int $adultes,
+        int $enfants,
+        int $capacite
+    ): array {
+        $erreurDate = self::verifierDates($arrivee, $depart, $jour);
+        if ($erreurDate !== null) {
+            return [$erreurDate];
+        }
+
+        $erreurs = [];
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        if ($nuits > 30) {
+            $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+        }
+        if ($adultes < 1) {
+            $erreurs[] = 'Le séjour doit comprendre au moins un adulte.';
+        }
+        if ($enfants < 0) {
+            $erreurs[] = "Le nombre d'enfants doit être positif ou nul.";
+        }
+        if ($adultes >= 0 && $enfants >= 0) {
+            $placesEnfants = intdiv($enfants, 2) + $enfants % 2;
+            if ($adultes > $capacite - $placesEnfants) {
+                $erreurs[] = "La capacité du bungalow est dépassée ($capacite places).";
+            }
+        }
+
+        return $erreurs;
+    }
+
     /** Retourne le premier refus sur les dates, ou null si elles sont valides. */
-    public static function verifierDates(string $arrivee, string $depart, string $jour): ?string
+    private static function verifierDates(string $arrivee, string $depart, string $jour): ?string
     {
         if (Dates::lire($arrivee) === null) {
             return "Date d'arrivée invalide. Utilisez le format AAAA-MM-JJ.";
