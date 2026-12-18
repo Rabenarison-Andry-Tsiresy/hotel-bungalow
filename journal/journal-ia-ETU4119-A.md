@@ -8,6 +8,8 @@
 
 Contribution personnelle principale : organisation MVC et contrôleurs de l'accueil et du devis. Les règles métier et la disponibilité sont attribuées à leurs auteurs et à l'intégration de leurs travaux.
 
+Les entrées de commits du Niveau 1 documentent les changements intégrés et leurs vérifications ; elles ne revendiquent pas l'écriture personnelle de chaque règle métier. Ma contribution principale était les contrôleurs, le routage et leur intégration.
+
 
 | N° | Heure        | Outil et modèle     | Demande                                                                                                                           | Réponse gardée, modifiée ou rejetée                                                                                                   | Vos modifications                                 | Vérification faite                                                                                   | Hash du commit                  |
 | --- | ------------ | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------- |

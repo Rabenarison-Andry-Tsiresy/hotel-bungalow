@@ -10,6 +10,8 @@ Branche de travail `feature/niveau-1-validation`, créée depuis `Develop` au co
 
 Ma contribution principale au niveau 1 a été l'organisation MVC et l'implémentation des contrôleurs d'accueil et de devis. Les règles métier et le modèle de disponibilité ont été intégrés depuis les travaux des services et de la personne B.
 
+Les premières entrées ci-dessous retracent les commits intégrés et les vérifications effectuées. Elles ne signifient pas que j'ai écrit seul chaque règle métier, le modèle SQLite ou l'ensemble des tests. Mon travail personnel a surtout porté sur les contrôleurs, le routage et l'intégration du formulaire avec ces composants.
+
 
 | N° | Date et heure    | Niveau | Tâche réalisée                                                           | Hash du commit | Jeu d'essai vérifié                                                                                       | Remarque                                                                                                      |
 | --- | ---------------- | ------ | --------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
