@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RABENARISON Andry Tsiresy (A) et RATOVOHERINIAINA Nasandratriniavo Ny Tiavina (B)
+**Groupe / classe :** P18 A
 
 ## Répartition du travail
 
@@ -33,8 +33,8 @@ Tests de la personne A : `php tests/validation-demande.php` en mémoire ou `php 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| --------------------- | ----------------- | ------------ |
+|                       |                   |              |
 
 ## Réponses aux questions
 
