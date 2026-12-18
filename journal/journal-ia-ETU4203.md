@@ -24,8 +24,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Bilan personnel (trois à cinq lignes)
 
 1. Une première version utilisait la promotion de propriétés, indisponible en PHP 7.4 ; le projet annonce PHP 7.4 comme version minimale. Elle a été remplacée par des propriétés et constructeurs explicites avant le commit.
-2. Le comptage de fidélité utilise l'adresse normalisée, le statut `CONFIRMEE` et un départ antérieur ou égal à la date du jour.
-3. La remise s'applique au sous-total, la taxe reste hors remise, et l'acompte est arrondi au millier supérieur sauf si l'arrivée est à moins de sept jours.
+2. Composer n'était pas disponible dans l'environnement : l'autoload n'a pas pu être régénéré, alors les essais ont chargé directement les classes et utilisé SQLite en mémoire.
+3. Pour R8 à R12, la fidélité compte les séjours confirmés terminés à la date simulée ; une seule remise s'applique. La taxe concerne les adultes et au plus sept nuits, et l'acompte est arrondi au millier supérieur sauf arrivée à moins de sept jours.
 
 ## Déclaration
 
