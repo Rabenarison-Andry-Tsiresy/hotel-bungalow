@@ -108,6 +108,7 @@ final class DevisController
             'message' => null,
             'resultat' => [
                 'erreurs' => $erreurs,
+                'reservable' => $erreurs === [],
                 'lignes' => $erreurs === [] ? [
                     ['Nombre de nuits', $devis['nuits'] . ' nuits'],
                     ['Sous-total', $devis['sous_total']],
