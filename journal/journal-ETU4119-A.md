@@ -8,6 +8,8 @@
 
 Branche de travail `feature/niveau-1-validation`, créée depuis `Develop` au commit `aae7344`.
 
+Ma contribution principale au niveau 1 a été l'organisation MVC et l'implémentation des contrôleurs d'accueil et de devis. Les règles métier et le modèle de disponibilité ont été intégrés depuis les travaux des services et de la personne B.
+
 
 | N° | Date et heure    | Niveau | Tâche réalisée                                                           | Hash du commit | Jeu d'essai vérifié                                                                                       | Remarque                                                                                                      |
 | --- | ---------------- | ------ | --------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -33,6 +35,8 @@ Branche de travail `feature/niveau-1-validation`, créée depuis `Develop` au co
 | 1      | `niveau-1`     |      |
 
 ## Niveau 2 — Tarification (R5, R6, R7)
+
+Ma contribution principale au niveau 2 a été le contrôleur de devis et son raccordement au formulaire. Le service de tarification a été intégré et vérifié, sans revendiquer comme travail personnel toute l'implémentation des règles de calcul.
 
 Séance de travail sur cette branche : 18/12/2026, de 12h52 à 13h22 (UTC+3), d'après l'historique Git. Les heures du tableau correspondent aux commits.
 

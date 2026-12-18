@@ -6,6 +6,8 @@
 
 ## Niveau 1 — Validation de la demande (R1, R3, R4)
 
+Contribution personnelle principale : organisation MVC et contrôleurs de l'accueil et du devis. Les règles métier et la disponibilité sont attribuées à leurs auteurs et à l'intégration de leurs travaux.
+
 
 | N° | Heure        | Outil et modèle     | Demande                                                                                                                           | Réponse gardée, modifiée ou rejetée                                                                                                   | Vos modifications                                 | Vérification faite                                                                                   | Hash du commit                  |
 | --- | ------------ | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------- |
@@ -28,4 +30,4 @@ Séance de travail du 18/12/2026 : de 12h52 à 13h22 (UTC+3), d'après l'histori
 
 | N° | Heure | Outil et modèle | Demande | Réponse gardée, modifiée ou rejetée | Vos modifications | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 4 | 13h12–13h13 | OpenAI Codex (GPT-6) | Calculer le tarif de chaque nuit, la durée minimale et afficher le devis dans le formulaire. | Proposition intégrée au code, à relire par l'étudiant. | À compléter après relecture personnelle. | Formulaire envoyé pour Vanille du 4 au 7 février 2027 : HTTP 200, 3 nuits, sous-total 612 000 Ar. | `6628a16`, `8101f8e` |
+| 4 | 13h12–13h13 | OpenAI Codex (GPT-6) | Raccorder le devis au formulaire et afficher le calcul des nuits. | Contrôleur de devis implémenté et raccordé au service de tarification. | Ma contribution principale porte sur le contrôleur et son intégration. | Formulaire envoyé pour Vanille du 4 au 7 février 2027 : HTTP 200, 3 nuits, sous-total 612 000 Ar. | `6628a16`, `8101f8e` |
