@@ -4,6 +4,9 @@ declare(strict_types=1);
 use app\models\Bungalow;
 use Bungalows\Base;
 use Bungalows\Demande;
+use Bungalows\Disponibilite;
+use Bungalows\Models\Fermeture;
+use Bungalows\Models\Reservation as ReservationDisponibilite;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -13,6 +16,10 @@ if (!$surDisque) {
     $db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
 }
 $demande = new Demande(new Bungalow($db));
+$disponibilite = new Disponibilite(
+    new ReservationDisponibilite($db),
+    new Fermeture($db)
+);
 $ylang = 1;
 $vanille = 2;
 
@@ -73,10 +80,47 @@ $cas = [
         ['2027-02-30', $depart, $jour, 2, 0, 0],
         [$dateArriveeInvalide],
     ],
+    'Disponibilité Ylang 14–16 janvier' => [
+        ['Ylang 14–16 janvier', $disponibilite->estDisponible(1, '2027-01-14', '2027-01-16'), false],
+        null,
+    ],
+    'Chevauchement partiel avec Ylang' => [
+        ['Ylang 13–15 janvier', $disponibilite->estDisponible(1, '2027-01-13', '2027-01-15'), false],
+        null,
+    ],
+    'Chevauchement complet avec Ylang' => [
+        ['Ylang 12–16 janvier', $disponibilite->estDisponible(1, '2027-01-12', '2027-01-16'), false],
+        null,
+    ],
+    'Arrivée le jour du départ de Ylang' => [
+        ['Ylang 16–18 janvier', $disponibilite->estDisponible(1, '2027-01-16', '2027-01-18'), true],
+        null,
+    ],
+    'Chevauchement avec la fermeture de Vanille' => [
+        ['Vanille 2–4 mars', $disponibilite->estDisponible(2, '2027-03-02', '2027-03-04'), false],
+        null,
+    ],
+    'Départ le premier jour de fermeture de Vanille' => [
+        ['Vanille 27 février–1er mars', $disponibilite->estDisponible(2, '2027-02-27', '2027-03-01'), true],
+        null,
+    ],
+    'Arrivée le jour de réouverture de Vanille' => [
+        ['Vanille 8–10 mars', $disponibilite->estDisponible(2, '2027-03-08', '2027-03-10'), true],
+        null,
+    ],
 ];
 
 $echecs = 0;
 foreach ($cas as $nom => [$arguments, $attendu]) {
+    if ($attendu === null) {
+        [$description, $obtenu, $valeurAttendue] = $arguments;
+        if ($obtenu !== $valeurAttendue) {
+            ++$echecs;
+            fwrite(STDERR, "$description\nAttendu : " . var_export($valeurAttendue, true) . "\nObtenu : " . var_export($obtenu, true) . "\n");
+        }
+        continue;
+    }
+
     $obtenu = $demande->verifier(...$arguments);
     if ($obtenu !== $attendu) {
         ++$echecs;

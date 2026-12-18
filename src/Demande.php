@@ -60,7 +60,7 @@ final class Demande
     }
 
     /** Retourne le premier refus sur les dates, ou null si elles sont valides. */
-    private static function verifierDates(string $arrivee, string $depart, string $jour): ?string
+    public function verifierDates(string $arrivee, string $depart, string $jour): ?string
     {
         if (Dates::lire($arrivee) === null) {
             return "Date d'arrivée invalide. Utilisez le format AAAA-MM-JJ.";
