@@ -31,3 +31,10 @@ Branche de travail `feature/niveau-1-validation`, créée depuis `Develop` au co
 | Niveau | Étiquette Git | Hash |
 | ------ | -------------- | ---- |
 | 1      | `niveau-1`     |      |
+
+## Niveau 2 — Tarification (R5, R6, R7)
+
+| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+|---|---|---|---|---|---|---|
+| 7 | 18/12/2026 13h12 | 2 | Calcul des saisons, tarifs par nuit et durée minimale | `6628a16` | Vanille, du 4 au 7 février 2027 : 3 nuits, sous-total de 612 000 Ar. Les 28 tests SQLite passent. | Le détail par nuit indique la saison, la majoration éventuelle du week-end et le prix. |
+| 8 | 18/12/2026 13h13 | 2 | Affichage du devis par les contrôleurs Flight | `8101f8e` | Envoi du formulaire pour le séjour Vanille du 4 au 7 février : réponse HTTP 200, sous-total de 612 000 Ar. | Le nombre de nuits s'affiche avec son unité. |
