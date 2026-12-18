@@ -23,4 +23,10 @@ final class Bungalow
         $bungalow = $requete->fetch(PDO::FETCH_ASSOC);
         return $bungalow === false ? null : $bungalow;
     }
+
+    public function listerTous(): array
+    {
+        return $this->db->query('SELECT id, nom, capacite, prix_base FROM bungalow ORDER BY id')
+            ->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
