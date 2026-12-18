@@ -9,6 +9,7 @@
 | N° | Heure | Outil et modèle | Demande | Réponse gardée, modifiée ou rejetée | Vos modifications | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 11h37–11h38 | OpenAI Codex (GPT-6) | Réaliser la validation de la personne A sur une branche issue de `Develop`, vérifier les cas du sujet et préparer les journaux. | Code proposé par Codex et enregistré sur la branche locale. Décision personnelle à renseigner après relecture. | À renseigner par la personne A après relecture. | Codex a exécuté `php tests/validation-demande.php` (19/19). Vérification personnelle à renseigner. | `d7ecb22`, `c66c190`, `2fe566c` |
+| 2 | 11h45 | OpenAI Codex (GPT-6) | Créer le fichier SQLite de démonstration et tester la validation avec ses données. | Option `--sqlite` ajoutée au script de test par Codex. Décision personnelle à renseigner après relecture. | À renseigner par la personne A après relecture. | Codex a exécuté les 19 cas en mémoire et sur le fichier, puis vérifié son intégrité. | `c0f1b4d` |
 
 ## Bilan personnel
 
