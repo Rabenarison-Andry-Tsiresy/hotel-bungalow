@@ -1,9 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Bungalows;
+namespace app\services;
 
 use app\models\Bungalow;
+use Bungalows\Dates;
 
 final class Demande
 {

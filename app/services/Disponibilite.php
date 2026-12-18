@@ -1,19 +1,20 @@
 <?php
 declare(strict_types=1);
 
-namespace Bungalows;
+namespace app\services;
 
-use Bungalows\Models\Fermeture;
-use Bungalows\Models\Reservation;
+use app\models\Fermeture;
+use app\models\ReservationDisponibilite;
+use Bungalows\Dates;
 use InvalidArgumentException;
 
 final class Disponibilite
 {
-    private Reservation $reservations;
+    private ReservationDisponibilite $reservations;
     private Fermeture $fermetures;
 
     public function __construct(
-        Reservation $reservations,
+        ReservationDisponibilite $reservations,
         Fermeture $fermetures
     ) {
         $this->reservations = $reservations;

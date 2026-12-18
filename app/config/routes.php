@@ -5,10 +5,10 @@ use app\middlewares\SecurityHeadersMiddleware;
 use app\models\Bungalow;
 use app\models\Reservation;
 use Bungalows\Base;
-use Bungalows\Demande;
-use Bungalows\Disponibilite;
-use Bungalows\Models\Fermeture;
-use Bungalows\Models\Reservation as ReservationDisponibilite;
+use app\models\Fermeture;
+use app\models\ReservationDisponibilite;
+use app\services\Demande;
+use app\services\Disponibilite;
 use flight\Engine;
 use flight\net\Router;
 

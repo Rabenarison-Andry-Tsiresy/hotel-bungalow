@@ -2,11 +2,11 @@
 declare(strict_types=1);
 
 use app\models\Bungalow;
+use app\models\Fermeture;
+use app\models\ReservationDisponibilite;
+use app\services\Demande;
+use app\services\Disponibilite;
 use Bungalows\Base;
-use Bungalows\Demande;
-use Bungalows\Disponibilite;
-use Bungalows\Models\Fermeture;
-use Bungalows\Models\Reservation as ReservationDisponibilite;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 

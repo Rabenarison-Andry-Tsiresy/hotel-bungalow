@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Bungalows\Models;
+namespace app\models;
 
 use PDO;
 
-final class Reservation
+final class ReservationDisponibilite
 {
     private PDO $db;
 
