@@ -19,6 +19,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | --- | ----------------------- | ------ | ------------------------- | -------------- | ------------------- | ------------------------------------- |
 | 1   | 18/12/2026 12h30        | 1      | Disponibilité (R2)        | `0ec3743`      | Chevauchement, arrivée le jour du départ, fermeture, réouverture et réservation annulée | Vérifications PHP et SQLite en mémoire réussies ; Composer indisponible pour régénérer l'autoload |
 | 2   | 18/12/2026 13h20        | 2      | Remises, taxe et acompte (R8 à R12) | `e60fc37` | Exemples A à H, comptages de fidélité, arrondi, seuil de 7 jours et acompte limité au net | Calcul séparé du prix des nuits ; aucune route commune modifiée |
+| 3   | 18/12/2026 14h14        | 3      | Lecture et insertion des réservations | `788f9e1` | Insertion puis lecture SQLite en mémoire ; identifiant inconnu | Méthodes du Model Reservation et test dédié |
+| 4   | 18/12/2026 14h17        | 3      | Réservation sécurisée (R9, R15) | `1bca4a7` | Recalcul du net, de la taxe et de l'acompte ; refus doublon, capacité, séjour minimal ; rollback après erreur SQL | Contrôle de disponibilité et insertion sous `BEGIN IMMEDIATE` |
+| 5   | 18/12/2026 14h21        | 3      | Route `POST /reserver` | `1d92331` | Contrôleur valide et réaffiche les refus ; montant recalculé côté serveur | Activation du formulaire de réservation après un devis valide |
+| 6   | 18/12/2026 14h21        | 3      | Démonstration de concurrence | `f1ca276` | Deux connexions : double insertion sans verrou, deuxième demande refusée avec `BEGIN IMMEDIATE` | Script `concurrence.php` sur une base SQLite temporaire |
+| 7   | 18/12/2026 14h23        | 3      | Contrôles de demande rejoués | `994013b` | Refus d'une date invalide et d'une demande sans adulte | Cas ajoutés au test de réservation sécurisée |
 
 ## Relectures croisées
 
