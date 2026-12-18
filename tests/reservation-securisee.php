@@ -56,6 +56,31 @@ $refusCapacite = $service->reserver(
 );
 $verifierEgal('Les contrôles de capacité sont rejoués', $refusCapacite['succes'], false);
 
+$refusDate = $service->reserver(
+    2,
+    'Client de test',
+    'client@exemple.mg',
+    '2027-02-30',
+    '2027-03-02',
+    2,
+    0,
+    '2026-12-18'
+);
+$verifierEgal('Les dates sont revalidées à la réservation', $refusDate['succes'], false);
+$verifierEgal('Une date invalide produit un refus prioritaire', count($refusDate['erreurs']), 1);
+
+$refusSansAdulte = $service->reserver(
+    2,
+    'Client de test',
+    'client@exemple.mg',
+    '2027-06-10',
+    '2027-06-12',
+    0,
+    0,
+    '2026-12-18'
+);
+$verifierEgal('La règle du nombre minimal d’adultes est rejouée', $refusSansAdulte['succes'], false);
+
 $refusMinimum = $service->reserver(
     2,
     'Client de test',
