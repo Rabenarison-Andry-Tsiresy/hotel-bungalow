@@ -2,6 +2,9 @@
 
 use app\controllers\ApiExampleController;
 use app\middlewares\SecurityHeadersMiddleware;
+use app\models\Bungalow;
+use app\models\Reservation;
+use Bungalows\Base;
 use flight\Engine;
 use flight\net\Router;
 
@@ -14,7 +17,15 @@ use flight\net\Router;
 $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/', function() use ($app) {
-		$app->render('welcome', [ 'message' => 'You are gonna do great things!' ]);
+		$db = Base::ouvrir();
+		$app->render('accueil', [
+			'bungalows' => (new Bungalow($db))->listerTous(),
+			'reservations' => (new Reservation($db))->listerAvecBungalow(),
+			'jour' => date('Y-m-d'),
+			'saisie' => [],
+			'resultat' => null,
+			'message' => null,
+		]);
 	});
 
 	$router->get('/hello-world/@name', function($name) {
@@ -26,5 +37,5 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/users/@id:[0-9]', [ ApiExampleController::class, 'getUser' ]);
 		$router->post('/users/@id:[0-9]', [ ApiExampleController::class, 'updateUser' ]);
 	});
-	
+
 }, [ SecurityHeadersMiddleware::class ]);
