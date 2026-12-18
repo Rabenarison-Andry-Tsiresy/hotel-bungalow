@@ -1,21 +1,20 @@
 <?php
 declare(strict_types=1);
 
+use app\models\Bungalow;
 use Bungalows\Base;
-use Bungalows\ValidationDemande;
+use Bungalows\Demande;
 
-require_once __DIR__ . '/../src/Base.php';
-require_once __DIR__ . '/../src/Dates.php';
-require_once __DIR__ . '/../src/ValidationDemande.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 $surDisque = ($argv[1] ?? null) === '--sqlite';
 $db = $surDisque ? Base::ouvrir() : Base::enMemoire();
 if (!$surDisque) {
     $db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
 }
-$capacites = $db->query('SELECT nom, capacite FROM bungalow')->fetchAll(PDO::FETCH_KEY_PAIR);
-$ylang = (int) $capacites['Ylang'];
-$vanille = (int) $capacites['Vanille'];
+$demande = new Demande(new Bungalow($db));
+$ylang = 1;
+$vanille = 2;
 
 $jour = '2026-12-18';
 $arrivee = '2027-02-10';
@@ -66,11 +65,19 @@ $cas = [
         [$arrivee, $depart, $jour, 2, -1, $vanille],
         ["Le nombre d'enfants doit être positif ou nul."],
     ],
+    'Bungalow inconnu' => [
+        [$arrivee, $depart, $jour, 2, 0, 0],
+        ['Le bungalow sélectionné est inconnu.'],
+    ],
+    'Date invalide prioritaire sur le bungalow inconnu' => [
+        ['2027-02-30', $depart, $jour, 2, 0, 0],
+        [$dateArriveeInvalide],
+    ],
 ];
 
 $echecs = 0;
 foreach ($cas as $nom => [$arguments, $attendu]) {
-    $obtenu = ValidationDemande::verifier(...$arguments);
+    $obtenu = $demande->verifier(...$arguments);
     if ($obtenu !== $attendu) {
         ++$echecs;
         fwrite(STDERR, "$nom\nAttendu : " . var_export($attendu, true) . "\nObtenu : " . var_export($obtenu, true) . "\n");

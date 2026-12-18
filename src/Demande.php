@@ -3,25 +3,40 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
-final class ValidationDemande
+use app\models\Bungalow;
+
+final class Demande
 {
+    private Bungalow $bungalows;
+
+    public function __construct(Bungalow $bungalows)
+    {
+        $this->bungalows = $bungalows;
+    }
+
     /**
-     * Valide un séjour pour la capacité du bungalow sélectionné et une date du jour fournie.
+     * Valide un séjour pour le bungalow sélectionné et une date du jour fournie.
      *
      * @return list<string> Les refus, ou une liste vide si la demande est valide.
      */
-    public static function verifier(
+    public function verifier(
         string $arrivee,
         string $depart,
         string $jour,
         int $adultes,
         int $enfants,
-        int $capacite
+        int $idBungalow
     ): array {
         $erreurDate = self::verifierDates($arrivee, $depart, $jour);
         if ($erreurDate !== null) {
             return [$erreurDate];
         }
+
+        $bungalow = $this->bungalows->trouverParId($idBungalow);
+        if ($bungalow === null) {
+            return ['Le bungalow sélectionné est inconnu.'];
+        }
+        $capacite = (int) $bungalow['capacite'];
 
         $erreurs = [];
         $nuits = Dates::ecartJours($arrivee, $depart);
