@@ -2,6 +2,7 @@
 $e = fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $ar = fn ($n) => number_format((int) $n, 0, ',', ' ') . ' Ar';
 $s = $saisie;
+$rechercheLibre = $rechercheLibre ?? null;
 ?><!doctype html>
 <html lang="fr">
 <head>
@@ -56,6 +57,38 @@ $s = $saisie;
     <label>Enfants (moins de 12 ans) <input type="number" name="enfants" min="0" value="<?= $e($s['enfants'] ?? 0) ?>"></label>
     <label>&nbsp;<button type="submit">Calculer le devis</button></label>
   </form>
+</section>
+
+<section>
+  <h2>Prochaine arrivée libre</h2>
+  <form method="post" action="/prochaine-arrivee-libre" class="grille">
+    <label>Bungalow
+      <select name="id_bungalow" required>
+        <?php foreach ($bungalows as $b): ?>
+          <option value="<?= $e($b['id']) ?>" <?= (int) ($rechercheLibre['id_bungalow'] ?? 0) === (int) $b['id'] ? 'selected' : '' ?>>
+            <?= $e($b['nom']) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+    <label>Durée (nuits)
+      <input type="number" name="nombre_nuits" min="1" required value="<?= $e($rechercheLibre['nombre_nuits'] ?? 1) ?>">
+    </label>
+    <label>Début de recherche
+      <input type="date" name="date_debut" required value="<?= $e($rechercheLibre['date_debut'] ?? $jour) ?>">
+    </label>
+    <label>&nbsp;<button type="submit">Rechercher</button></label>
+  </form>
+  <?php if ($rechercheLibre !== null): ?>
+    <?php if ($rechercheLibre['erreur'] !== null): ?>
+      <p class="erreur"><?= $e($rechercheLibre['erreur']) ?></p>
+    <?php elseif ($rechercheLibre['date'] === null): ?>
+      <p class="erreur">Aucune arrivée libre trouvée dans l'horizon d'un an.</p>
+    <?php else: ?>
+      <p class="ok">Première arrivée libre : <strong><?= $e($rechercheLibre['date']) ?></strong>
+        pour <?= $e($rechercheLibre['nombre_nuits']) ?> nuit(s).</p>
+    <?php endif; ?>
+  <?php endif; ?>
 </section>
 
 <?php if ($resultat): ?>
