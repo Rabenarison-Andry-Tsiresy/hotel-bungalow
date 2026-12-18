@@ -24,6 +24,8 @@
 
 ## Niveau 2 — Tarification (R5, R6, R7)
 
+Séance de travail du 18/12/2026 : de 12h52 à 13h22 (UTC+3), d'après l'historique Git.
+
 | N° | Heure | Outil et modèle | Demande | Réponse gardée, modifiée ou rejetée | Vos modifications | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 4 | 13h12–13h13 | OpenAI Codex (GPT-6) | Calculer le tarif de chaque nuit, la durée minimale et afficher le devis dans le formulaire. | Proposition intégrée au code, à relire par l'étudiant. | À compléter après relecture personnelle. | Formulaire envoyé pour Vanille du 4 au 7 février 2027 : HTTP 200, 3 nuits, sous-total 612 000 Ar. | `6628a16`, `8101f8e` |
