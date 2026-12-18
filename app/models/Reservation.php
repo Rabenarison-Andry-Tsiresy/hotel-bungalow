@@ -26,4 +26,19 @@ final class Reservation
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function compterSejoursTermines(string $courriel, string $dateJour): int
+    {
+        $requete = $this->db->prepare(
+            "SELECT COUNT(*) FROM reservation
+             WHERE LOWER(TRIM(email)) = :courriel
+               AND statut = 'CONFIRMEE'
+               AND depart <= :date_jour"
+        );
+        $requete->bindValue(':courriel', strtolower(trim($courriel)), PDO::PARAM_STR);
+        $requete->bindValue(':date_jour', $dateJour, PDO::PARAM_STR);
+        $requete->execute();
+
+        return (int) $requete->fetchColumn();
+    }
 }
